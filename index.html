@@ -1,102 +1,469 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MiniFolio</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ninad Thombre | Software developer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        body{
-            background-color: #ede9fe;
-            font-family: Arial, Helvetica, sans-serif;
-            padding: 40px;
-        }
-        #container{
-            background-color: #f5f3ff;
-            max-width: 600px;
-            margin: auto;
-            padding: 40px;
-            border-radius: 14px;
-
-        }
-        h1 , #about , #skills , #actions , #hidden{
-            text-align: center;
-
-        }
-
-        b , .skill{
-            color: #6d28d9;
-
-        }
-        .skill{
-            display: inline-block;
-            background-color: white;
-            font-weight: bold;
-            padding: 8px 14px;
-            margin: 5px;
-            border-radius: 20px;
-        }
-        button
-        {
-            background-color: #6d28d9;
-            color: white;
-            padding: 16px;
-            border-radius: 8px;
-            border: 0px;
-            margin: 20px 5px;
-            font-weight: bold;
-        }
-        #hidden{
-            background-color:  white;
-            border-radius: 8px;
-            padding: 16px;
-            display: none;
-        }
-        button:hover{
-            transform: translateY(-5px);
-        }
-
-    </style>
-</head>
-<body>
-    <div id="container">
-        <h1>Ninad</h1>
-        <p id="about">Hi , I am learning<b> Mern Stack </b> Development</p>
-        <div id="skills">
-            <p class="skill">HTML</p>
-            <p class="skill">CSS</p>
-            <p class="skill">JavaScript</p>
-        </div>
-        <div id="actions">
-            <button onclick="showAbout()">About Me</button>
-            <button onclick="showCert()">Cetificates</button>
-            <button onclick="showContact()">Contact Me</button>
-            <button onclick="showProject()">Projects</button>
-        </div>
-        <div id="hidden">
-
-        </div>
-</div>
-<script>
-
-    let box = document.getElementById("hidden")
-    function showAbout(){
-        box.style.display="block"
-        box.innerText="I am learning Computer Engineering"
-    }
-    function showCert(){
-        box.style.display="block"
-        box.innerText="I Have learned Full Stack Java"
-    }
-    function showContact(){
-        box.style.display="block"
-        box.innerText="931092876 | ninadthombre45@gmail.com"
+* {
+  box-sizing: border-box;
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: #070a18;
+  color: #e7e8f5;
+  font:
+    16px/1.65 Manrope,
+    system-ui,
+    sans-serif;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #070a18ee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 5vw;
+  border-bottom: 1px solid #242a4a;
+}
+nav a {
+  color: #c5c8e6;
+  margin-left: 22px;
+  text-decoration: none;
+}
+#menu {
+  display: none;
+}
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+}
+section {
+  padding: 56px 0;
+}
+.hero {
+  padding: 90px 0 60px;
+  background: radial-gradient(circle at 80% 20%, #6d28d940, transparent 55%);
+}
+h1 {
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  line-height: 1.05;
+  margin: 0;
+}
+h2 {
+  font-size: 2rem;
+}
+h3 {
+  margin: 0 0 6px;
+}
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+}
+.card {
+  background: #101532;
+  border: 1px solid #2a3060;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.pad {
+  padding: 22px;
+}
+video,
+img {
+  display: block;
+  width: 100%;
+}
+video {
+  aspect-ratio: 16/9;
+  background: #000;
+}
+.tech {
+  color: #b9a5ff;
+}
+.btn {
+  display: inline-block;
+  margin: 5px 4px 5px 0;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #6d5bd0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:hover {
+  background: #2b2360;
+}
+.main {
+  background: #6d28d9;
+  border-color: #6d28d9;
+}
+:focus-visible {
+  outline: 3px solid #c4b5fd;
+  outline-offset: 2px;
+}
+iframe {
+  width: 100%;
+  height: 600px;
+  border: 1px solid #2a3060;
+  border-radius: 12px;
+  background: #fff;
+}
+a {
+  color: #c4b5fd;
+}
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #9da1c4;
+}
+@media (max-width: 760px) {
+  #menu {
+    display: inline-block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #070a18;
+    padding: 10px 5vw;
+  }
+  nav.open {
+    display: block;
+  }
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+  iframe {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+</style>
+  </head>
+  <body>
+    <!-- Header and navigation -->
+    <header>
+      <b>Ninad Thombre</b>
+      <button id="menu" class="btn" aria-expanded="false">Menu</button>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <h1>Ninad Thombre</h1>
+        <h2>Java backend and full-stack developer in training</h2>
+        <p>
+          I'm a second-year Computer Engineering student who builds database-driven web applications
+          with Java and Spring Boot.
+        </p>
+        <a class="btn main" href="assets/Ninad_Thombre_Resume.pdf" download>Download resume</a>
+        <a class="btn" href="#projects">View projects</a>
+        <a class="btn" href="#contact">Contact me</a>
+        <a class="btn" href="https://github.com/ninadthombre45-star" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+        <a
+          class="btn"
+          href="https://www.linkedin.com/in/ninad-thombre-570205434/"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn</a
+        >
+      </section>
+      <!-- Projects -->
+      <section id="projects">
+        <h2>Featured projects</h2>
+        <div class="grid">
+          <article class="card" id="devsphere">
+            <video
+              controls
+              preload="none"
+              playsinline
+              poster="assets/devsphere.jpg"
+              aria-label="DevSphere demo"
+            >
+              <source src="assets/devsphere.mp4" type="video/mp4" />
+            </video>
+            <div class="pad">
+              <h3>DevSphere</h3>
+              <p>
+                A developer community and productivity workspace that brings projects, chat, a diary
+                and a personal vault into one place.
+              </p>
+              <p class="tech">
+                Java · Spring Boot · Spring Data JPA · MySQL · WebSocket · HTML · CSS · JavaScript
+              </p>
+              <ul>
+                <li>Sign up and log in</li>
+                <li>Dashboard and project tracking</li>
+                <li>One-to-one chat over WebSocket</li>
+                <li>Developer diary</li>
+                <li>Vault that encrypts saved passwords with AES-GCM</li>
+                <li>Editable profile, skills and photo</li>
+                <li>Light, dark and system appearance with style choices</li>
+              </ul>
+              <p>
+                <button class="btn main" data-play="devsphere">Watch demo</button>
+                <a
+                  class="btn"
+                  href="https://github.com/ninadthombre45-star/Devsphere"
+                  target="_blank"
+                  rel="noopener"
+                  >View GitHub</a
+                >
+                <button class="btn" data-more="devsphere" aria-expanded="false">
+                  More details
+                </button>
+              </p>
+              <div class="more" hidden>
+                <h4>Architecture and database</h4>
+                <p>
+                  REST controllers and a STOMP WebSocket endpoint sit on a service and repository
+                  layer backed by MySQL through JPA.
+                </p>
+                <h4>Challenges and learning</h4>
+                <p>
+                  Combining several features in one app, delivering live messages, encrypting
+                  secrets and checking uploaded image types by their file bytes.
+                </p>
+                <h4>Next improvements</h4>
+                <p>Password hashing and server-side authentication.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card" id="vbs">
+            <video
+              controls
+              preload="none"
+              playsinline
+              poster="assets/vbs.jpg"
+              aria-label="Virtual Banking System demo"
+            >
+              <source src="assets/vbs.mp4" type="video/mp4" />
+            </video>
+            <div class="pad">
+              <h3>Virtual Banking System</h3>
+              <p>A practice banking application with separate customer and admin screens.</p>
+              <p class="tech">
+                Java · Spring Boot · Spring Data JPA · MySQL · HTML · CSS · JavaScript
+              </p>
+              <ul>
+                <li>Deposits, withdrawals and transfers</li>
+                <li>Balance checks and passbook</li>
+                <li>Profile updates</li>
+                <li>Admin can add, delete, search and sort users</li>
+                <li>Admin history log</li>
+              </ul>
+              <p>
+                <button class="btn main" data-play="vbs">Watch demo</button>
+                <a
+                  class="btn"
+                  href="https://github.com/ninadthombre45-star/VBS"
+                  target="_blank"
+                  rel="noopener"
+                  >View GitHub</a
+                >
+                <button class="btn" data-more="vbs" aria-expanded="false">More details</button>
+              </p>
+              <div class="more" hidden>
+                <h4>Architecture and database</h4>
+                <p>
+                  A browser front end calls REST controllers, which use JPA repositories to store
+                  users, transactions and admin history in MySQL.
+                </p>
+                <h4>Challenges and learning</h4>
+                <p>
+                  Modelling money movement, rejecting overdrafts and self-transfers, and recording
+                  both sides of a transfer.
+                </p>
+                <h4>Next improvements</h4>
+                <p>Password hashing, server-side role checks and transactional transfers.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Skills -->
+      <section id="skills">
+        <h2>Technical skills</h2>
+        <div class="grid">
+          <div class="card pad">
+            <h3>Programming languages</h3>
+            <p>Java, Python, JavaScript, C</p>
+          </div>
+          <div class="card pad">
+            <h3>Backend</h3>
+            <p>Spring Boot, REST APIs, WebSocket</p>
+          </div>
+          <div class="card pad">
+            <h3>Database</h3>
+            <p>MySQL, Spring Data JPA, Hibernate</p>
+          </div>
+          <div class="card pad">
+            <h3>Frontend</h3>
+            <p>HTML, CSS, JavaScript</p>
+          </div>
+          <div class="card pad">
+            <h3>Tools</h3>
+            <p>Git, GitHub, IntelliJ IDEA, Visual Studio</p>
+          </div>
+          <div class="card pad">
+            <h3>Concepts</h3>
+            <p>OOP, data structures, algorithms</p>
+          </div>
+        </div>
+      </section>
+      <!-- About -->
+      <section id="about">
+        <h2>About me</h2>
+        <p>
+          I'm studying for a B.E. in Computer Engineering at S. Jondhale College of Engineering
+          (2025–2029, CGPA 8.4). I learn by building: a banking system taught me how data moves
+          through a backend, and DevSphere pushed me into live chat and encryption.
+        </p>
+        <p>
+          I'm most interested in backend and full-stack engineering, and I'm looking for internships
+          where I can learn from real codebases.
+        </p>
+      </section>
+      <!-- Certificates -->
+      <section id="certificates">
+        <h2>Certificates</h2>
+        <div class="grid">
+          <article class="card">
+            <img src="assets/certificate.png" alt="Python Programming certificate" loading="lazy" />
+            <div class="pad">
+              <h3>Python Programming</h3>
+              <p>Success Classes of Engineering, 2025–2026</p>
+              <a class="btn" href="assets/python-certificate.pdf" target="_blank" rel="noopener"
+                >View certificate</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Resume -->
+      <section id="resume">
+        <h2>Resume</h2>
+        <p>
+          <a class="btn main" href="assets/Ninad_Thombre_Resume.pdf" download>Download resume</a>
+          <a class="btn" href="https://ninadthombre45-star.github.io/Resume/" target="_blank" rel="noopener"
+            >View resume</a
+          >
+        </p>
+        <iframe src="assets/Ninad_Thombre_Resume.pdf" title="Resume preview" loading="lazy">
+        </iframe>
+      </section>
+      <!-- Contact -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Email is the best way to reach me.</p>
+        <a class="btn main" href="mailto:ninadthombre45@gmail.com">Email me</a>
+        <button class="btn" id="copy" data-mail="ninadthombre45@gmail.com">Copy email</button>
+        <a class="btn" href="https://github.com/ninadthombre45-star" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+        <a
+          class="btn"
+          href="https://www.linkedin.com/in/ninad-thombre-570205434/"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn</a
+        >
+      </section>
+    </main>
+    <footer>Ninad Thombre</footer>
+    <script>
+// ---------- Mobile navigation ----------
+const nav = document.querySelector("nav");
+const menuButton = document.getElementById("menu");
 
-    function showProject(){
-        box.style.display="block"
-        box.innerText="Virtual Banking System"
-    }
+menuButton.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", isOpen);
+});
 
+// Close the menu after a link is chosen
+nav.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", false);
+});
+
+// ---------- Project details ----------
+document.querySelectorAll("[data-more]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const details = button.closest("article").querySelector(".more");
+    details.hidden = !details.hidden;
+    button.textContent = details.hidden ? "More details" : "Hide details";
+    button.setAttribute("aria-expanded", !details.hidden);
+  });
+});
+
+// ---------- Demo videos ----------
+const videos = document.querySelectorAll("video");
+
+document.querySelectorAll("[data-play]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const video = document.querySelector(`#${button.dataset.play} video`);
+    video.scrollIntoView({ block: "center" });
+    video.play();
+  });
+});
+
+// Only one video plays at a time
+videos.forEach((current) => {
+  current.addEventListener("play", () => {
+    videos.forEach((other) => {
+      if (other !== current) other.pause();
+    });
+  });
+});
+
+// ---------- Copy email ----------
+const copyButton = document.getElementById("copy");
+
+copyButton.addEventListener("click", async () => {
+  const email = copyButton.dataset.mail;
+  try {
+    await navigator.clipboard.writeText(email);
+    copyButton.textContent = "Email copied";
+  } catch {
+    // Clipboard blocked: show the address so it can be copied by hand
+    copyButton.textContent = email;
+  }
+});
 </script>
-</body>
+  </body>
 </html>
